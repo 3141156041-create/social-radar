@@ -1,4 +1,4 @@
-# Social Radar
+# Radar social global
 
 Pesquise redes públicas do mundo todo e gere um relatório. Somente conteúdo público.
 

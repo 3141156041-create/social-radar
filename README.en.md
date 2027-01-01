@@ -1,4 +1,4 @@
-# Social Radar (social-radar)
+# Social Radar
 
 Search public social platforms worldwide in one go and get a report —
 more than a plain username-existence checker.

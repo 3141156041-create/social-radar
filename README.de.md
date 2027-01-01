@@ -1,4 +1,4 @@
-# Social Radar
+# Globales Social-Radar
 
 Öffentliche Social-Media-Plattformen weltweit durchsuchen und Bericht erstellen. Nur öffentliche Inhalte.
 
