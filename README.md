@@ -15,4 +15,12 @@
 
 提醒：不同平台同名不代表同一个人，行动前请核实身份。
 
+## 📥 下载直接使用 / Download & run
+
+- **免安装版**：到本仓库 **Releases** 页面下载对应系统的安装包（Windows 为 `.exe`），双击即打开窗口，无需命令行、无需装 Python。
+- **源码一键启动**（需 Python 3.10+）：Windows 双击 `start-windows.bat`，Linux 运行 `./start-linux.sh`，或双击桌面启动脚本。
+- 打包与发布说明见 [PACKAGING.md](PACKAGING.md)。
+- 全部软件也可在 [GitHub 软件商店](https://3141156041-create.github.io/github-app-store/) 里一键下载。
+- 支持作者（爱发电）：https://afdian.com/a/musediary
+
 Copyright (c) 2026 离雨 / Muse · MIT License · Watermark MUSE-WM-dd5ea238-3e58e3d0
