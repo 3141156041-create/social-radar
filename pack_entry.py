@@ -59,6 +59,11 @@ def main():
             return 0 if _ok else 1
         return 0
     if args == ["--self-test"]:
+        # windowed exe 无控制台时 stdout/stderr 可能是 None，print 会崩
+        for _name in ("stdout", "stderr", "stdin"):
+            if getattr(sys, _name) is None:
+                setattr(sys, _name, open(os.devnull,
+                                         "w" if _name != "stdin" else "r"))
         from social_radar.webui import self_test
         return self_test()
     if args == ["--tk"]:
@@ -82,8 +87,19 @@ def main():
                     f.write(traceback.format_exc())
             except Exception:
                 pass
-            from social_radar.gui import main as gui_main
-            return gui_main()
+            try:
+                from social_radar.gui import main as gui_main
+                return gui_main()
+            except Exception:
+                import traceback as _tb
+                try:
+                    with open(os.path.join(os.path.dirname(
+                            os.path.abspath(sys.argv[0])),
+                            "social-radar.log"), "a", encoding="utf-8") as _f:
+                        _f.write(_tb.format_exc())
+                except Exception:
+                    pass
+                return 1
     _attach_console()
     from social_radar.cli import main as cli_main
     return cli_main(args)

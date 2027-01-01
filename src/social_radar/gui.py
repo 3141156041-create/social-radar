@@ -9,7 +9,7 @@ from . import engine, report as report_mod
 
 def main(argv=None):
     root = tk.Tk()
-    root.title("Social Radar — 全球社交雷达")
+    root.title("全球社交雷达")
     root.geometry("620x420")
     tk.Label(root, text="用户名 / 关键词 / 品牌",
              font=("", 16, "bold")).pack(pady=14)
@@ -36,7 +36,7 @@ def main(argv=None):
         try:
             rep = engine.build_report(query, mode=mode.get())
         except Exception as exc:
-            messagebox.showerror("Social Radar", str(exc))
+            messagebox.showerror("全球社交雷达", str(exc))
             return
         state["report"] = rep
         s = rep["summary"]
@@ -61,7 +61,7 @@ def main(argv=None):
             text, _ext = report_mod.export(state["report"], fmt)
             with open(path, "w", encoding="utf-8") as f:
                 f.write(text)
-            messagebox.showinfo("Social Radar", "已保存：" + path)
+            messagebox.showinfo("全球社交雷达", "已保存：" + path)
 
     tk.Button(root, text="开始搜索", command=run).pack(pady=4)
     tk.Button(root, text="保存报告", command=save).pack(pady=4)

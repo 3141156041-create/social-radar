@@ -304,5 +304,35 @@ class TestChinaForumsAndIdentifiers(unittest.TestCase):
             self.assertIn(needle, html_text)
 
 
+
+class TestAppNames(unittest.TestCase):
+    EXPECTED = ('全球社交雷达', 'Social Radar', 'グローバルSNSレーダー', '글로벌 소셜 레이더', 'Radar social global', 'Radar social mondial', 'Globales Social-Radar', 'Radar social global', 'Глобальный социальный радар', 'الرادار الاجتماعي العالمي')
+
+    def test_app_names_10_langs(self):
+        from social_radar.i18n import APP_NAMES, LANGS, app_name
+        self.assertEqual(len(APP_NAMES), 10)
+        self.assertEqual(tuple(APP_NAMES), self.EXPECTED)
+        self.assertEqual(len(LANGS), 10)
+        for lang, name in zip(LANGS, self.EXPECTED):
+            self.assertEqual(app_name(lang), name, lang)
+        self.assertEqual(app_name("zh-CN"), self.EXPECTED[0])
+        self.assertEqual(app_name("en-US"), self.EXPECTED[1])
+        self.assertEqual(app_name("xx-unknown"), self.EXPECTED[0])
+        self.assertEqual(app_name(None), self.EXPECTED[0])
+        self.assertEqual(app_name(""), self.EXPECTED[0])
+
+    def test_ui_title_follows_language(self):
+        from social_radar.i18n import LANGS, UI
+        for lang, name in zip(LANGS, self.EXPECTED):
+            self.assertEqual(UI[lang]["title"], name, lang)
+        self.assertNotEqual(UI["zh-CN"]["title"], UI["en"]["title"])
+
+    def test_html_and_window_title_chinese(self):
+        from social_radar.app_html import HTML
+        from social_radar.webui import TITLE
+        self.assertIn("<title>全球社交雷达</title>", HTML)
+        self.assertIn('document.title=t("title")', HTML)
+        self.assertEqual(TITLE, "全球社交雷达")
+
 if __name__ == "__main__":
     unittest.main()

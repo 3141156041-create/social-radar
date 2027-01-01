@@ -118,3 +118,22 @@ _ROWS = {
 LANGS = list(_ROWS)
 UI = {lang: dict(zip(_KEYS, values)) for lang, values in _ROWS.items()}
 RTL = {"ar"}
+
+# 应用名（与 LANGS 同序：zh-CN, en, ja, ko, es, fr, de, pt, ru, ar）
+APP_NAMES = ("全球社交雷达", "Social Radar", "グローバルSNSレーダー", "글로벌 소셜 레이더", "Radar social global", "Radar social mondial", "Globales Social-Radar", "Radar social global", "Глобальный социальный радар", "الرادار الاجتماعي العالمي")
+
+
+def app_name(lang=None):
+    """应用名随语言切换；未知语言回退中文名。"""
+    if lang:
+        key = str(lang).strip().lower().replace("_", "-")
+        for code, name in zip(LANGS, APP_NAMES):
+            if key == code.lower() or key.startswith(code.lower() + "-"):
+                return name
+        if key.startswith("zh"):
+            return APP_NAMES[0]
+    return APP_NAMES[0]
+
+for _lang, _name in zip(LANGS, APP_NAMES):
+    UI[_lang]["title"] = _name
+del _lang, _name

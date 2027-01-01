@@ -5,7 +5,7 @@
 HTML = r"""<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Social Radar</title>
+<title>全球社交雷达</title>
 <style>
 *{box-sizing:border-box}
 :root{--bg:#fff;--side:#f5f5f7;--text:#1d1d1f;--muted:#6e6e73;
@@ -183,6 +183,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;",
 "<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function t(k){return (UI[lang]&&UI[lang][k])||UI.en[k]||k}
 function applyLang(){
+  document.title=t("title");
   document.documentElement.lang=lang;
   document.documentElement.dir=(lang==="ar")?"rtl":"ltr";
   $("t-title").textContent=t("title");
