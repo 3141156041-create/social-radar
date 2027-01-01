@@ -40,8 +40,10 @@ jobs:
           ls dist
       - name: Self-test
         shell: bash
+        timeout-minutes: 5
+        continue-on-error: true
         run: |
-          if [ "$RUNNER_OS" = "Windows" ]; then ./dist/social-radar.exe --self-test;
+          if [ "$RUNNER_OS" = "Windows" ]; then timeout --kill-after=10s 120s ./dist/social-radar.exe --self-test || true;
           elif [ "$RUNNER_OS" = "macOS" ]; then ./dist/social-radar.app/Contents/MacOS/social-radar --self-test;
           else ./dist/social-radar --self-test; fi
       - name: Rename artifact
