@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "social-radar"
+version = "0.2.0"
+description = "Search 300+ public social platforms and forums worldwide (incl. 68 China platforms) by username, email, phone, keyword or brand and generate a report. Public content only, email/phone stored masked, 10 languages."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+keywords = ["social-media", "search", "osint", "public", "report", "username"]
+
+[project.scripts]
+social-radar = "social_radar.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
