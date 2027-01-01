@@ -1,0 +1,67 @@
+name: Build downloadable binaries
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            artifact: social-radar-windows.exe
+          - os: macos-latest
+            artifact: social-radar-macos.zip
+          - os: ubuntu-latest
+            artifact: social-radar-linux
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyinstaller pillow
+      - name: Protect code (obfuscate + encrypt + sign)
+        shell: bash
+        run: |
+          python tools/protect_build.py build
+          python tools/protect_build.py verify
+      - name: Build single-file binary
+        shell: bash
+        run: |
+          ICON=""
+          if [ -f assets/icon.ico ]; then ICON="--icon assets/icon.ico"; fi
+          SEP=":"; if [ "$RUNNER_OS" = "Windows" ]; then SEP=";"; fi
+          HIDDEN=""; while read -r m; do [ -n "$m" ] && HIDDEN="$HIDDEN --hidden-import $m"; done < build/protected/hidden_imports.txt
+          pyinstaller --onefile --windowed --name social-radar $ICON --paths src pack_entry.py --exclude-module social_radar --add-data "build/protected/payload.bin${SEP}protected" --add-data "build/protected/manifest.json${SEP}protected" $HIDDEN
+          ls dist
+      - name: Self-test
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = "Windows" ]; then ./dist/social-radar.exe --self-test;
+          elif [ "$RUNNER_OS" = "macOS" ]; then ./dist/social-radar.app/Contents/MacOS/social-radar --self-test;
+          else ./dist/social-radar --self-test; fi
+      - name: Rename artifact
+        shell: bash
+        run: |
+          mkdir -p release
+          if [ -d dist/social-radar.app ]; then
+            ditto -c -k --keepParent dist/social-radar.app release/${{ matrix.artifact }}
+          else
+            cp dist/social-radar* release/${{ matrix.artifact }}
+          fi
+          cd release && (sha256sum ${{ matrix.artifact }} > ${{ matrix.artifact }}.sha256 2>/dev/null || shasum -a 256 ${{ matrix.artifact }} > ${{ matrix.artifact }}.sha256)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: release/${{ matrix.artifact }}
+      - name: Publish to GitHub Release (on tag)
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            release/${{ matrix.artifact }}
+            release/${{ matrix.artifact }}.sha256
